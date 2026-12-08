@@ -1,0 +1,19 @@
+Verbatim - Changelog
+
+Version 2.2
+- Clearer code comments in the template files.
+
+Version 2.1
+- Clearer code comments in the HTML, CSS and JavaScript files.
+
+Version 2.0
+- New "Trail Map" design: a hero photo under folded-paper map creases with a route that draws itself to a pin, map-pin cards and a square-cornered button style.
+- Centred brand with the menu split to both sides on desktop; a bar with a full-width menu panel on tablet and phone.
+- Fjalla One and Bellota Text, self-hosted; Bootstrap 5 and Font Awesome 6 replace Bootstrap 4, jQuery and the Google Fonts link.
+- Menu highlights the section you are reading, in plain JavaScript (no jQuery, no scrollex or scrolly).
+- Real travel-agency copy replaces the lorem ipsum.
+- Newsletter form with a label, email validation and a success message.
+- Fully responsive from phone to desktop.
+
+Version 1.0
+- First release.

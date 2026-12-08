@@ -1,78 +1,192 @@
+<!--
+Template Name: Verbatim
+File Name: index.html
+Author Name: ThemeVault
+Author URI: https://www.themevault.net/
+License URI: https://www.themevault.net/license/
+Version: 2.1
+-->
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lanka Hotel Finder - Explore the best of Sri Lanka</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f5f0;color:#222}
-a{text-decoration:none}
-header{background:#1a2e22;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
-.logo{font-size:20px;font-weight:900;color:#ff5a1f}.logo span{color:white}
-.menu{font-size:26px;cursor:pointer}
-.side{position:fixed;top:0;right:-280px;width:280px;height:100%;background:white;z-index:100;transition:.3s;padding:20px}
-.side.open{right:0}.side h2{color:#ff5a1f;margin-bottom:20px}.side a{display:block;color:#333;padding:12px 0;border-bottom:1px solid #eee}.side .sign{background:#ff4d00;color:white;text-align:center;padding:12px;border-radius:8px;margin-top:20px;font-weight:bold}
-.hero{background:#1a2e22;padding:24px 16px 40px;color:#f5f0e6}
-.hero h1{font-size:42px;line-height:1.1;font-weight:900}
-.searchBox{background:#f7f5f0;border-radius:16px;padding:14px;margin-top:20px}
-.searchBox input,.searchBox select{width:100%;padding:14px;border:1px solid #ccc;border-radius:10px;margin-bottom:10px;font-size:15px;background:white}
-.searchBtn{background:#ff4d00;color:white;border:none;width:100%;padding:15px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
-.count{text-align:center;font-size:13px;color:#666;margin:10px 0}
-.section{padding:22px 16px}.section h2{font-size:30px;line-height:1.1}.section p.sub{color:#555;margin:6px 0 16px;font-size:14px}
-.browse{display:block;text-align:center;border:1px solid #ff5a1f;color:#333;padding:13px;border-radius:10px;margin:10px 16px;font-weight:600;background:white}
-.scroll{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px}
-.card{min-width:285px;max-width:285px;background:white;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.card img{width:100%;height:220px;object-fit:cover}
-.card-body{padding:14px}.card-body h3{font-size:20px;margin-bottom:6px}
-.pill{display:inline-block;background:#eee;padding:5px 10px;border-radius:6px;font-size:13px;margin-right:6px}.pill.green{background:#2e4a3a;color:white}
-.fac{font-size:13px;color:#333;margin:8px 0}.new{display:inline-block;background:#222;color:white;padding:6px 10px;border-radius:6px;font-size:13px;font-weight:bold}
-.priceRow{text-align:right;margin-top:14px;border-top:1px dashed #ccc;padding-top:12px}.priceRow b{font-size:24px}
-.badge{display:inline-block;background:#d8e8d8;color:#2e4a3a;font-size:12px;padding:5px 10px;border-radius:20px;margin-top:8px}
-.btn{display:block;width:100%;margin-top:12px;background:#ff4d00;color:white;padding:13px;border-radius:10px;text-align:center;font-weight:bold;border:none;cursor:pointer;font-size:15px}
-.btn-map{background:#1a2e22}.btn-wa{background:#25D366;display:inline-block;width:auto;padding:7px 14px;font-size:13px;border-radius:6px}.btn-detail{background:white;color:#333;border:1px solid #ddd}
-.destCard{min-width:250px;max-width:250px;background:white;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.destCard img{width:100%;height:180px;object-fit:cover}.destCard .b{padding:12px}.destCard h4{font-size:17px;line-height:1.3}.destCard small{color:#666}
-footer{background:#1a2e22;color:white;padding:24px 16px}footer h3{color:#ff5a1f}footer .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;font-size:13px;line-height:2}footer .grid b{color:#ffb08a}footer a{color:#ddd;display:block}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center;padding:14px}
-.modal.open{display:flex}.modal-box{background:white;width:100%;max-width:430px;border-radius:16px;padding:18px;max-height:90vh;overflow:auto}
-.modal-box label{font-size:13px;font-weight:bold;display:block;margin-top:10px}
-.modal-box input,.modal-box select,.modal-box textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;margin-top:4px}
-.close{float:right;border:none;background:#eee;width:32px;height:32px;border-radius:50%;cursor:pointer}
-.success{background:#dcfce7;padding:12px;border-radius:8px;text-align:center;display:none;margin-top:10px}
-</style>
-</head>
-<body>
-<header><div class="logo">🏨 Lanka<span>HotelFinder</span></div><div class="menu" onclick="document.getElementById('side').classList.add('open')">☰</div></header>
-<div class="side" id="side"><h2>🏨 LankaHotelFinder</h2><a href="#" onclick="closeSide()">Blog</a><a href="#" onclick="closeSide()">Popular destinations</a><a href="#" onclick="closeSide()">Browse hotels</a><a href="#" onclick="closeSide()">Support</a><div class="sign" onclick="closeSide()">Browse Hotels</div><p style="margin-top:16px;font-size:12px;color:#888" onclick="closeSide()">✕ Close</p></div>
-<div class="hero">
-<h1>Explore the<br>best of Sri<br>Lanka</h1>
-<div class="searchBox">
-<input id="q" placeholder="📍 Where would you like to stay?" oninput="render()">
-<input type="date" id="checkDate">
-<select id="guests"><option>Add your guests</option><option>1 Guest</option><option>2 Guests</option><option>Family</option><option>Group</option></select>
-<div style="display:flex;gap:8px"><select id="loc" onchange="render()" style="padding:12px;border:1px solid #ccc;border-radius:10px;flex:1"><option value="">All Districts</option></select><select id="priceFilter" onchange="render()" style="padding:12px;border:1px solid #ccc;border-radius:10px;flex:1"><option value="">All Prices</option><option value="low">Under 5,000</option><option value="mid">5,000 - 10,000</option><option value="high">Above 10,000</option></select></div>
-<button class="searchBtn" onclick="render()">Search</button>
-</div>
-</div>
-<div class="count" id="count"></div>
-<div class="section">
-<h2>Explore these<br>wonderful stays</h2>
-<p class="sub">Carefully curated stays that you'll absolutely love!</p>
-<div class="scroll" id="list"><p>Loading hotels...</p></div>
-</div>
-<a class="browse" href="#" onclick="render();return false">Browse all properties →</a><div class="section">
-<h2>Popular destinations</h2>
-<p class="sub">Read why everyone's hitting these spots!</p>
-<div class="scroll">
-<div class="destCard"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600"><div class="b"><span class="pill green">Popular Destination</span><h4 style="margin-top:8px">Matara Travel Guide: Polhena's Reef, Two Dutch Forts and the End of the...</h4><small>By LankaHotelFinder • 02 Nov 2026 • 10 min read</small></div></div>
-<div class="destCard"><img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=600"><div class="b"><span class="pill green">Popular Destination</span><h4 style="margin-top:8px">Beruwala Travel Guide: The Lighthouse Island, the Fishing Harbour</h4><small>By LankaHotelFinder • 20 Oct 2026 • 14 min read</small></div></div>
-<div class="destCard"><img src="https://images.unsplash.com/photo-1588258520516-1c8b8f2e1a5a?w=600"><div class="b"><span class="pill green">Popular Destination</span><h4 style="margin-top:8px">Sigiriya Travel Guide: Lion Rock, Ancient Fortress & Village Tour</h4><small>By LankaHotelFinder • 15 Oct 2026 • 8 min read</small></div></div>
-</div>
-</div>
-<div class="section">
-<h2>What's happening around the country</h2>
-<p class="sub">Events that might interest you during your stay</p>
-<div class="scroll">
-<div class="destCard"><img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600"><div class="b"><span class="pill green">Event</span><h4 style="margin-top:8px">Whale Watching in Sri Lanka: Which Coast, Which Month</h4><small>By LankaHotelFinder • 03 Oct 2026 • 12 min read</small></div></div>
-<div class="destCard"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Verbatim</title>
+        <meta name="description" content="Verbatim is a one-page travel agency template with a hero, about, services, call to action and newsletter sections. Free, responsive and built on Bootstrap 5.">
+        <link rel="icon" href="images/favicon.png">
+
+        <!-- Bootstrap 5, Font Awesome 6, then the Verbatim styles -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/fontawesome.min.css" rel="stylesheet">
+        <link href="css/bs5-shim.css" rel="stylesheet">
+        <link href="css/design.css" rel="stylesheet">
+    </head>
+    <body class="tv-preload">
+
+        <header>
+                <nav class="vb-nav navbar navbar-expand-xl" aria-label="Main" data-section="header">
+                    <div class="vb-nav__bar">
+                        <a class="vb-brand navbar-brand" href="index.html"><span class="vb-brand__mark" aria-hidden="true"><b>V</b></span><span class="vb-brand__name">Verbatim</span></a>
+                        <button type="button" class="navbar-toggler navbar-toggle" data-bs-toggle="collapse" data-bs-target="#vbMenu" aria-controls="vbMenu" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                    </div>
+                    <div class="collapse navbar-collapse" id="vbMenu">
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item"><a class="nav-link" href="index.html#header">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="index.html#one">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="index.html#two">Service</a></li>
+                            <li class="nav-item"><a class="nav-link" href="index.html#three">Get Started</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </nav>
+        </header>
+        <main>
+            <section class="vb-hero" id="header" data-section="hero">
+                <img class="vb-hero__photo" src="images/bg1.jpg" alt="A wooden boat on a green alpine lake below steep mountains" width="1600" height="1024" fetchpriority="high">
+                <span class="vb-folds" aria-hidden="true"></span>
+                <svg class="vb-map" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+                    <path class="vb-route" d="M-20 850 C 300 690, 520 850, 780 700 S 1260 760, 1450 640" pathLength="1"/>
+                    <circle class="vb-route__ping" cx="1450" cy="640" r="9"/>
+                    <circle class="vb-route__pin" cx="1450" cy="640" r="9"/>
+                </svg>
+                <div class="vb-wrap vb-hero__in">
+                    <p class="vb-kicker">Travel agency</p>
+                    <h1 class="vb-title">Verbatim</h1>
+                    <p class="vb-lede">Small-group trips to mountain lakes, old towns and quiet coasts. Every route is walked, tasted and timed by our own guides before it goes on the map.</p>
+                    <div class="vb-actions">
+                        <a class="vb-btn vb-btn--route" href="contact.html">Plan a trip</a>
+                        <a class="vb-btn vb-btn--line" href="index.html#two">See services</a>
+                    </div>
+                </div>
+                <div class="vb-scale" aria-hidden="true">
+                    <svg viewBox="0 0 150 34" width="150" height="34" focusable="false"><path d="M2 20 H148 M2 14 V26 M50 17 V23 M98 17 V23 M148 14 V26"/><text x="2" y="10">0</text><text x="98" y="10">5 km</text></svg>
+                </div>
+            </section>
+
+            <section class="vb-sec vb-about" id="one" data-section="about">
+                <div class="vb-wrap vb-about__grid">
+                    <div class="vb-head">
+                        <h2>About us</h2>
+                        <p>We are a small team of guides and planners who book what we would book for ourselves: fair prices, honest maps and someone to call when a ferry is cancelled.</p>
+                    </div>
+                    <ul class="vb-marks list-unstyled">
+                        <li class="vb-mark" data-key="price">
+                            <span class="vb-mark__pin"><i class="fas fa-tag" aria-hidden="true"></i></span>
+                            <h5>Best Price Guarantee</h5>
+                            <p>Find the same trip for less and we match the price, with no small print.</p>
+                        </li>
+                        <li class="vb-mark" data-key="safety">
+                            <span class="vb-mark__pin"><i class="fas fa-shield-halved" aria-hidden="true"></i></span>
+                            <h5>Trust and Safety</h5>
+                            <p>Licensed operators only, and a local guide on call at every stop.</p>
+                        </li>
+                        <li class="vb-mark" data-key="agent">
+                            <span class="vb-mark__pin"><i class="fas fa-heart" aria-hidden="true"></i></span>
+                            <h5>Best Travel Agent</h5>
+                            <p>One planner follows your trip from the first message to the last day.</p>
+                        </li>
+                        <li class="vb-mark" data-key="insurance">
+                            <span class="vb-mark__pin"><i class="fas fa-life-ring" aria-hidden="true"></i></span>
+                            <h5>Travel Insurance</h5>
+                            <p>Cover for cancellations, delays and medical help is included in every package.</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="vb-sec vb-services" id="two" data-section="services">
+                <div class="vb-wrap">
+                    <div class="vb-head vb-head--center">
+                        <h2>Services</h2>
+                        <p>Pick one service or combine all three. Each trip is built around your dates, your pace and your budget.</p>
+                    </div>
+                    <ul class="vb-cards list-unstyled">
+                        <li class="vb-card" data-key="lake-tours">
+                            <span class="vb-card__pin"><i class="fas fa-anchor" aria-hidden="true"></i></span>
+                            <h3>Lake and coast tours</h3>
+                            <p>Boat days, shoreline walks and a picnic in the right place at the right hour, with a local skipper.</p>
+                            <a class="vb-card__link" href="service-detail.html">View the route</a>
+                        </li>
+                        <li class="vb-card" data-key="trip-planning">
+                            <span class="vb-card__pin"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                            <h3>Personal trip planning</h3>
+                            <p>Tell us what you like and we draw the itinerary, book the stays and send it all in one tidy file.</p>
+                            <a class="vb-card__link" href="service-detail.html">View the route</a>
+                        </li>
+                        <li class="vb-card" data-key="fixed-packages">
+                            <span class="vb-card__pin"><i class="fas fa-wallet" aria-hidden="true"></i></span>
+                            <h3>Fixed-price packages</h3>
+                            <p>Flights, stays and guides in one price you can agree on before you pay a single deposit.</p>
+                            <a class="vb-card__link" href="service-detail.html">View the route</a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="vb-sec vb-cta" id="three" data-section="cta">
+                <span class="vb-folds vb-folds--cta" aria-hidden="true"></span>
+                <div class="vb-wrap vb-cta__in">
+                    <div class="vb-head vb-head--center">
+                        <h2>Ready for your next trip?</h2>
+                        <p>Send us a few dates and a rough idea of where you want to wake up. We will reply with a first route within two working days.</p>
+                    </div>
+                    <div class="vb-actions vb-actions--center">
+                        <a class="vb-btn vb-btn--route" href="contact.html">Get Started</a>
+                        <a class="vb-btn vb-btn--line" href="index.html#one">Learn More</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="vb-sec vb-subscribe" id="four" data-section="newsletter">
+                <div class="vb-wrap vb-subscribe__grid">
+                    <div class="vb-subscribe__text">
+                        <h3><span>Special Offers</span> For Subscribers</h3>
+                        <h4>Deals before they are public</h4>
+                        <p class="des">Subscribe to our newsletter and get new routes, seasonal discounts and last-seat offers in your inbox, once or twice a month.</p>
+                    </div>
+                    <div class="vb-subscribe__box">
+                        <form name="subscribe" id="tv-subscribe" class="vb-sub" novalidate>
+                            <label class="visually-hidden" for="subscribe_email">Email address</label>
+                            <input value="" name="subscribe_email" id="subscribe_email" placeholder="Enter your email address here..." type="email" autocomplete="email" required>
+                            <button class="vb-btn vb-btn--route" type="submit">Subscribe</button>
+                            <p class="tv-form-note" role="status" tabindex="-1" hidden>Thanks, you are on the list. This demo form does not send mail: connect it to your own newsletter service before going live.</p>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+            <footer class="vb-foot" data-section="footer">
+                <div class="vb-foot__route" aria-hidden="true">
+                    <svg viewBox="0 0 1200 70" preserveAspectRatio="none" focusable="false">
+                        <defs><mask id="vbRouteMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="70"><path class="vb-foot__reveal" d="M0 46 C180 12 360 62 560 34 S940 8 1128 38" pathLength="1"/></mask></defs>
+                        <path class="vb-foot__line" d="M0 46 C180 12 360 62 560 34 S940 8 1128 38" mask="url(#vbRouteMask)"/>
+                        <g class="vb-foot__flag"><path d="M1128 38 V8" /><path d="M1128 8 L1160 17 L1128 27 Z"/></g>
+                    </svg>
+                </div>
+                <div class="vb-wrap vb-foot__in">
+                    <a class="vb-foot__brand" href="index.html"><span class="vb-brand__mark" aria-hidden="true"><b>V</b></span><span>Verbatim</span></a>
+                    <ul class="vb-social list-unstyled">
+                        <li><a target="_blank" rel="noopener" href="https://twitter.com/themevaultnet" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a></li>
+                        <li><a target="_blank" rel="noopener" href="https://www.facebook.com/themevault" aria-label="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+                        <li><a target="_blank" rel="noopener" href="https://www.instagram.com/themevaultnet" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                        <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/company/themevault" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a></li>
+                        <li><a href="contact.html" aria-label="Email us"><i class="fas fa-envelope" aria-hidden="true"></i></a></li>
+                    </ul>
+                    <div class="copyright">
+                        <!--Do not remove Backlink from footer of the template. To remove it you can purchase the Backlink-->
+                        &copy; <span id="tv-year">2026</span> All right reserved. <a href="https://www.themevault.net/verbatim-multipurpose-one-page-website-template" target="_blank" rel="noopener"><strong>Verbatim template</strong> by ThemeVault</a>
+                    </div>
+                </div>
+            </footer>
+            <button type="button" id="back-to-top" aria-label="Back to top"><i class="fas fa-angle-up" aria-hidden="true"></i></button>
+
+
+        <script src="js/bootstrap.bundle.min.js" defer></script>
+        <script src="js/main.js" defer></script>
+    </body>
+</html>

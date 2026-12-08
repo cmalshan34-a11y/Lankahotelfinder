@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lanka Hotel Finder - Explore the best of Sri Lanka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f5f0;color:#222}
+a{text-decoration:none}
+header{background:#1a2e22;color:white;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.logo{font-size:20px;font-weight:900;color:#ff5a1f}.logo span{color:white}
+.menu{font-size:26px;cursor:pointer}
+.side{position:fixed;top:0;right:-280px;width:280px;height:100%;background:white;z-index:100;transition:.3s;padding:20px;box-shadow:-5px 0 20px rgba(0,0,0,.2)}
+.side.open{right:0}.side h2{color:#ff5a1f;margin-bottom:20px}.side a{display:block;color:#333;padding:12px 0;border-bottom:1px solid #eee}.side .sign{background:#ff4d00;color:white;text-align:center;padding:12px;border-radius:8px;margin-top:20px;font-weight:bold}
+.hero{background:#1a2e22;padding:24px 16px 40px;color:#f5f0e6}
+.hero h1{font-size:42px;line-height:1.1;font-weight:900;letter-spacing:-1px}
+.searchBox{background:#f7f5f0;border-radius:16px;padding:14px;margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.searchBox input,.searchBox select{width:100%;padding:14px 14px 14px 40px;border:1px solid #ccc;border-radius:10px;margin-bottom:10px;font-size:15px;background:white}
+.searchBox .field{position:relative}.searchBox .field span{position:absolute;left:12px;top:14px;font-size:18px}
+.searchBtn{background:#ff4d00;color:white;border:none;width:100%;padding:15px;border-radius:10px;font-size:17px;font-weight:bold;cursor:pointer}
+.count{text-align:center;font-size:13px;color:#666;margin:10px 0}
+.section{padding:22px 16px}.section h2{font-size:30px;line-height:1.1}.section p.sub{color:#555;margin:6px 0 16px;font-size:14px}
+.browse{display:block;text-align:center;border:1px solid #ff5a1f;color:#333;padding:13px;border-radius:10px;margin:10px 16px;font-weight:600;background:white}
+.scroll{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.card{min-width:285px;max-width:285px;background:white;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);scroll-snap-align:start}
+.card img{width:100%;height:220px;object-fit:cover}
+.card-body{padding:14px}.card-body h3{font-size:20px;margin-bottom:6px}
+.pill{display:inline-block;background:#eee;padding:5px 10px;border-radius:6px;font-size:13px;margin-right:6px}.pill.green{background:#2e4a3a;color:white}
+.fac{font-size:13px;color:#333;margin:8px 0}.new{display:inline-block;background:#222;color:white;padding:6px 10px;border-radius:6px;font-size:13px;font-weight:bold}
+.priceRow{text-align:right;margin-top:14px;border-top:1px dashed #ccc;padding-top:12px}.priceRow small{color:#666}.priceRow b{font-size:24px}
+.badge{display:inline-block;background:#d8e8d8;color:#2e4a3a;font-size:12px;padding:5px 10px;border-radius:20px;margin-top:8px}
+.btn{display:block;width:100%;margin-top:12px;background:#ff4d00;color:white;padding:13px;border-radius:10px;text-align:center;font-weight:bold;border:none;cursor:pointer;font-size:15px}
+.btn-map{background:#1a2e22}.btn-wa{background:#25D366;display:inline-block;width:auto;padding:7px 14px;font-size:13px;border-radius:6px}.btn-detail{background:white;color:#333;border:1px solid #ddd}
+.destCard{min-width:250px;max-width:250px;background:white;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Hotel - Lanka Hotel Finder</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:20px}
+.box{max-width:500px;margin:auto;background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#ff5a5f;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
+#msg{text-align:center;margin-top:10px;font-weight:bold}
+.setup{background:#fff3cd;padding:12px;border-radius:8px;margin-bottom:15px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🏨 Add Your Hotel</h2>
+<div id="setupBox" class="setup" style="display:none">
+<p><b>First Time Setup - Paste Here Only Once</b></p>
+<input id="cfgUrl" placeholder="Supabase Project URL - https://xxxx.supabase.co">
+<input id="cfgKey" placeholder="Supabase anon / publishable Key - sb_...">
+<button onclick="saveConfig()">Save Settings</button>
+</div>
+<input id="name" placeholder="Hotel Name *">
+<input id="location" placeholder="Location - e.g. Kandy *">
+<input id="price" type="number" placeholder="Price Per Night (Rs) *">
+<input id="whatsapp" placeholder="WhatsApp Number *">
+<input id="desc" placeholder="Description">
+<label>Hotel Photo</label>
+<input id="photo" type="file" accept="image/*">
+<button onclick="addHotel()" id="btn">Add Hotel</button>
+<p id="msg"></p>
+<p style="text-align:center"><a href="index.html">← Back to Home</a></p>
+</div>
+<script>
+let supabaseClient = null;
+function init(){
+  let url = localStorage.getItem('sb_url');
+  let key = localStorage.getItem('sb_key');
+  if(!url || !key){
+    document.getElementById('setupBox').style.display='block';
+    return;
+  }
+  supabaseClient = window.supabase.createClient(url, key);
+}
+function saveConfig(){
+  let url = document.getElementById('cfgUrl').value.trim();
+  let key = document.getElementById('cfgKey').value.trim();
+  if(!url || !key){ alert('URL and Key both needed'); return; }
+  localStorage.setItem('sb_url', url);
+  localStorage.setItem('sb_key', key);
+  document.getElementById('setupBox').style.display='none';
+  supabaseClient = window.supabase.createClient(url, key);
+  alert('Saved! Now you can add hotels');
+}
+async function addHotel(){
+  if(!supabaseClient){ alert('Please save Supabase settings first'); return; }
+ 
